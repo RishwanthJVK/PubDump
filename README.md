@@ -1,4 +1,4 @@
-# 📚 PubDump: Research Publication Management & Analytics System
+# PubDump: Research Publication Management & Analytics System
 
 [![Oracle](https://img.shields.io/badge/Oracle_Database-21c_XE-F80000?style=for-the-badge&logo=oracle&logoColor=white)](https://www.oracle.com/database/)
 [![Spring Boot](https://img.shields.io/badge/Spring_Boot-3.3.5-6DB33F?style=for-the-badge&logo=springboot&logoColor=white)](https://spring.io/projects/spring-boot)
@@ -11,35 +11,35 @@
 
 ---
 
-## 📑 Table of Contents
+## Table of Contents
 
-- [Key Objectives](#-key-objectives)
-- [System Architecture](#-system-architecture)
-- [Database Design & Normalization (3NF)](#-database-design--normalization-3nf)
+- [Key Objectives](#key-objectives)
+- [System Architecture](#system-architecture)
+- [Database Design & Normalization (3NF)](#database-design--normalization-3nf)
   - [Relational Schema](#relational-schema)
   - [Entity Relationship (ER) Diagram](#entity-relationship-er-diagram)
   - [Normalization Breakdown](#normalization-breakdown)
-- [Advanced Oracle DBMS Features](#-advanced-oracle-dbms-features)
+- [Advanced Oracle DBMS Features](#advanced-oracle-dbms-features)
   - [PL/SQL Package & Stored Procedures](#plsql-package--stored-procedures)
   - [Automated Triggers](#automated-triggers)
   - [Analytical Database Views](#analytical-database-views)
-- [Application Walkthrough & Features](#-application-walkthrough--features)
+- [Application Walkthrough & Features](#application-walkthrough--features)
   - [1. Author Portal](#1-author-portal)
   - [2. Research Publication & Co-Author Workflow](#2-research-publication--co-author-workflow)
   - [3. Interactive Analytics & Scientometrics Dashboard](#3-interactive-analytics--scientometrics-dashboard)
   - [4. System Administrator Portal](#4-system-administrator-portal)
-- [Project Directory Structure](#-project-directory-structure)
-- [Getting Started & Installation Guide](#-getting-started--installation-guide)
+- [Project Directory Structure](#project-directory-structure)
+- [Getting Started & Installation Guide](#getting-started--installation-guide)
   - [Prerequisites](#prerequisites)
   - [1. Oracle Database Setup](#1-oracle-database-setup)
   - [2. Backend Setup & Startup](#2-backend-setup--startup)
   - [3. Frontend Setup & Startup](#3-frontend-setup--startup)
-- [Default Login Credentials](#-default-login-credentials)
-- [SQL Script Inventory](#-sql-script-inventory)
+- [Default Login Credentials](#default-login-credentials)
+- [SQL Script Inventory](#sql-script-inventory)
 
 ---
 
-## 🎯 Key Objectives
+## Key Objectives
 
 1. **Strict Relational Normalization:** Achieve complete 3NF normalization across complex academic relationships (recursive citations, multi-author affiliations, keyword associations).
 2. **Robust Database Integrity:** Enforce data validation at the database level using primary/foreign keys, unique constraints, check constraints, and PL/SQL triggers.
@@ -48,7 +48,7 @@
 
 ---
 
-## 🏗️ System Architecture
+## System Architecture
 
 ```
 ┌──────────────────────────────────────────────────────────┐
@@ -74,7 +74,7 @@
 
 ---
 
-## 🗄️ Database Design & Normalization (3NF)
+## Database Design & Normalization (3NF)
 
 ### Relational Schema
 
@@ -187,7 +187,7 @@ erDiagram
 
 ---
 
-## ⚡ Advanced Oracle DBMS Features
+## Advanced Oracle DBMS Features
 
 ### PL/SQL Package & Stored Procedures
 
@@ -216,7 +216,7 @@ Defined inside [`sql/04_views.sql`](sql/04_views.sql):
 
 ---
 
-## 🖥️ Application Walkthrough & Features
+## Application Walkthrough & Features
 
 ### 1. Author Portal
 
@@ -282,7 +282,7 @@ Administrators have elevated privileges to oversee all publications, perform glo
 
 ---
 
-## 📁 Project Directory Structure
+## Project Directory Structure
 
 ```
 DBMS_proj/
@@ -332,7 +332,7 @@ DBMS_proj/
 
 ---
 
-## 🚀 Getting Started & Installation Guide
+## Getting Started & Installation Guide
 
 ### Prerequisites
 
@@ -394,7 +394,7 @@ DBMS_proj/
 
 ---
 
-## 🔑 Default Login Credentials
+## Default Login Credentials
 
 | Role | Username | Password | Access Level |
 | :--- | :--- | :--- | :--- |
@@ -403,7 +403,7 @@ DBMS_proj/
 
 ---
 
-## 📜 SQL Script Inventory
+## SQL Script Inventory
 
 | Script | Purpose |
 | :--- | :--- |
@@ -421,7 +421,7 @@ DBMS_proj/
 
 ---
 
-## 👨‍💻 Author & Academic Information
+## Author & Academic Information
 
 - **Student Name:** Rishwanth J V K
 - **Registration Number:** 240905712
