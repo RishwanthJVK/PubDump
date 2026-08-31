@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="900" viewBox="0 0 1400 900">
+  <rect width="1400" height="900" fill="#eef4ff"/>
+  <rect x="60" y="50" width="1280" height="800" rx="30" fill="#ffffff" stroke="#d9e7ff"/>
+  <text x="110" y="120" fill="#17386f" font-family="Segoe UI" font-size="38" font-weight="700">Analytics Dashboard</text>
+  <text x="110" y="156" fill="#5f6b7d" font-family="Segoe UI" font-size="18">Views, SQL analytics, and PL/SQL procedure results surfaced through Spring Boot</text>
+  <rect x="110" y="200" width="1180" height="110" rx="24" fill="#f8fbff" stroke="#d9e7ff"/>
+  <text x="150" y="240" fill="#7da7f6" font-family="Segoe UI" font-size="16">Stored Procedure Demo</text>
+  <text x="150" y="275" fill="#17386f" font-family="Segoe UI" font-size="30" font-weight="700">Publication 1 Citation Count: 5</text>
+  <rect x="110" y="350" width="560" height="190" rx="22" fill="#ffffff" stroke="#d9e7ff"/>
+  <rect x="730" y="350" width="560" height="190" rx="22" fill="#ffffff" stroke="#d9e7ff"/>
+  <rect x="110" y="570" width="560" height="190" rx="22" fill="#ffffff" stroke="#d9e7ff"/>
+  <rect x="730" y="570" width="560" height="190" rx="22" fill="#ffffff" stroke="#d9e7ff"/>
+  <text x="140" y="395" fill="#17386f" font-family="Segoe UI" font-size="24" font-weight="700">Top Cited View</text>
+  <text x="760" y="395" fill="#17386f" font-family="Segoe UI" font-size="24" font-weight="700">Author Impact View</text>
+  <text x="140" y="615" fill="#17386f" font-family="Segoe UI" font-size="24" font-weight="700">Institution Collaboration View</text>
+  <text x="760" y="615" fill="#17386f" font-family="Segoe UI" font-size="24" font-weight="700">Co-author Procedure</text>
+</svg>

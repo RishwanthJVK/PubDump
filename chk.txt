@@ -1,0 +1,19 @@
+
+SQL*Plus: Release 21.0.0.0.0 - Production on Wed Apr 8 10:48:10 2026
+Version 21.3.0.0.0
+
+Copyright (c) 1982, 2021, Oracle.  All rights reserved.
+
+Last Successful login time: Wed Apr 08 2026 10:37:00 +05:30
+
+Connected to:
+Oracle Database 21c Express Edition Release 21.0.0.0.0 - Production
+Version 21.3.0.0.0
+
+SQL> 
+SEARCH_CONDITION
+--------------------------------------------------------------------------------
+role IN ('USER', 'ADMIN', 'RESEARCHER')
+
+SQL> Disconnected from Oracle Database 21c Express Edition Release 21.0.0.0.0 - Production
+Version 21.3.0.0.0

@@ -1,0 +1,14 @@
+
+AUTHOR_ID FIRST_NAME	       LAST_NAME	    EMAIL				USERNAME
+--------- -------------------- -------------------- ----------------------------------- --------------------
+	1 Alice 	       Morgan		    alice.morgan@mit.edu		NO_ACCOUNT
+	2 Brian 	       Lee		    brian.lee@stanford.edu		NO_ACCOUNT
+	3 Chloe 	       Patel		    chloe.patel@ox.ac.uk		NO_ACCOUNT
+	4 Daniel	       Tan		    daniel.tan@nus.edu.sg		NO_ACCOUNT
+	5 Elena 	       Garcia		    elena.garcia@google.com		NO_ACCOUNT
+	6 Farhan	       Iqbal		    farhan.iqbal@ox.ac.uk		NO_ACCOUNT
+       12 Rishwanth	       J V K		    rishwanthjvk@gmail.com		Rishwanth
+       13 rish		       2		    rish2@gmail.com			rish2
+
+8 rows selected.
+

@@ -1,0 +1,183 @@
+<html xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40">
+<head>
+<meta charset="utf-8">
+<style>
+body { font-family: "Calibri", "Arial", sans-serif; line-height: 1.5; padding: 20px;}
+h1 { color: #2e74b5; font-size: 24pt; border-bottom: 2px solid #2e74b5; padding-bottom: 5px; }
+h2 { color: #2e74b5; font-size: 18pt; margin-top: 20px;}
+h3 { color: #1f4e79; font-size: 14pt; }
+pre { background-color: #f1f1f1; padding: 10px; border: 1px solid #ccc; font-family: "Consolas", monospace; font-size: 10pt; }
+code { font-family: "Consolas", monospace; background-color: #f1f1f1; padding: 2px 4px; }
+</style>
+</head>
+<body>
+<h1>DBMS Project Report: Research Publication Management & Analytics</h1>
+<p>This report summarizes the core database components and connectivity implementation of the project based on the schema and application source code.</p>
+
+<hr>
+
+<h2>1. Database Connectivity</h2>
+<p>The application connects to an <strong>Oracle Database</strong> using Java Spring Boot's JDBC starter. The connectivity is managed through the <code>application.properties</code> configuration file, utilizing the <code>ojdbc11</code> driver.</p>
+
+<p><strong>Connection Configuration</strong> (<code>application.properties</code>):</p>
+<pre><code>spring.datasource.url=${DB_URL:jdbc:oracle:thin:@localhost:1521/XEPDB1}
+spring.datasource.username=${DB_USERNAME:system}
+spring.datasource.password=${DB_PASSWORD:dbs123}
+spring.datasource.driver-class-name=oracle.jdbc.OracleDriver</code></pre>
+
+<p>Through Spring Boot's dependency injection (<code>spring-boot-starter-jdbc</code>), database connections are automatically pooled and managed, exposing a <code>JdbcTemplate</code> to the backend repository layer to securely execute the SQL statements and procedures listed below.</p>
+
+<hr>
+
+<h2>2. Basic Queries</h2>
+<p>These queries perform standard filtering, aggregation, and sorting directly from the tables.</p>
+
+<p><strong>Q1: Publications per Year (Aggregation)</strong></p>
+<pre><code>SELECT
+    publication_year,
+    COUNT(*) AS publications_count
+FROM publication
+GROUP BY publication_year
+ORDER BY publication_year;</code></pre>
+
+<p><strong>Q2: Discover Citation Counts per Publication</strong></p>
+<pre><code>SELECT
+    publication_id,
+    title,
+    publication_year,
+    citation_count
+FROM publication
+ORDER BY citation_count DESC, publication_year DESC;</code></pre>
+
+<hr>
+
+<h2>3. Complex Queries</h2>
+<p>Complex queries in this project utilize Common Table Expressions (CTEs), multi-table JOINs, and Advanced Window Functions.</p>
+
+<p><strong>Q3: Author h-index Approximation</strong></p>
+<p>This query uses a Window Function (<code>ROW_NUMBER() OVER</code>) grouped by authors along with a <code>WITH</code> clause to determine an author's h-index score.</p>
+<pre><code>WITH ranked_publications AS (
+    SELECT
+        a.author_id,
+        a.first_name || ' ' || a.last_name AS author_name,
+        p.citation_count,
+        ROW_NUMBER() OVER (
+            PARTITION BY a.author_id
+            ORDER BY p.citation_count DESC
+        ) AS citation_rank
+    FROM author a
+    JOIN authorship au ON au.author_id = a.author_id
+    JOIN publication p ON p.publication_id = au.publication_id
+)
+SELECT
+    author_id,
+    author_name,
+    MAX(CASE WHEN citation_count &gt;= citation_rank THEN citation_rank END) AS h_index
+FROM ranked_publications
+GROUP BY author_id, author_name
+ORDER BY h_index DESC NULLS LAST, author_name;</code></pre>
+
+<hr>
+
+<h2>4. Stored Procedures (PL/SQL)</h2>
+<p>The project encapsulates its core analytical functions into a structured Oracle package called <code>publication_analytics_pkg</code>.</p>
+
+<h3>A) get_top_authors_by_publication_count</h3>
+<p>Fetches a dynamically limited leaderboard of authors depending on how many papers they have been associated with.</p>
+<pre><code>PROCEDURE get_top_authors_by_publication_count (
+    p_limit IN NUMBER,
+    p_result OUT SYS_REFCURSOR
+) AS
+BEGIN
+    OPEN p_result FOR
+        SELECT * FROM (
+            SELECT
+                a.author_id,
+                a.first_name || ' ' || a.last_name AS author_name,
+                COUNT(au.publication_id) AS publication_count,
+                NVL(SUM(p.citation_count), 0) AS total_citations
+            FROM author a
+            LEFT JOIN authorship au ON au.author_id = a.author_id
+            LEFT JOIN publication p ON p.publication_id = au.publication_id
+            GROUP BY a.author_id, a.first_name, a.last_name
+            ORDER BY publication_count DESC, total_citations DESC, author_name
+        )
+        WHERE ROWNUM &lt;= NVL(p_limit, 10);
+END;</code></pre>
+
+<h3>B) get_coauthor_network</h3>
+<p>A complex network analysis procedure that returns a cursor containing all authors who have collaborated with a specific target author, along with the specific publications they share in common.</p>
+<pre><code>PROCEDURE get_coauthor_network (
+    p_author_id IN NUMBER,
+    p_result OUT SYS_REFCURSOR
+) AS
+BEGIN
+    OPEN p_result FOR
+        SELECT
+            co.author_id AS coauthor_id,
+            co.first_name || ' ' || co.last_name AS coauthor_name,
+            COUNT(DISTINCT a1.publication_id) AS collaboration_count,
+            LISTAGG(p.title, '; ') WITHIN GROUP (ORDER BY p.publication_year DESC, p.title) AS shared_publications
+        FROM authorship a1
+        JOIN authorship a2 ON a1.publication_id = a2.publication_id AND a2.author_id &lt;&gt; a1.author_id
+        JOIN author co ON co.author_id = a2.author_id
+        JOIN publication p ON p.publication_id = a1.publication_id
+        WHERE a1.author_id = p_author_id
+        GROUP BY co.author_id, co.first_name, co.last_name
+        ORDER BY collaboration_count DESC, coauthor_name;
+END;</code></pre>
+
+<hr>
+
+<h2>5. Triggers</h2>
+<p>The system relies heavily on declarative triggers to enforce complex business constraints and automate data synchronization that cannot safely be handled via standard <code>CHECK</code> constraints.</p>
+
+<p><strong>Trigger 1: trg_validate_affiliation_dates (Data Integrity)</strong></p>
+<p>Prevents an author from having overlapping affiliation periods with the same institution, and ensures an <code>end_date</code> does not precede a <code>start_date</code>.</p>
+<pre><code>CREATE OR REPLACE TRIGGER trg_validate_affiliation_dates
+    BEFORE INSERT OR UPDATE ON affiliation
+    FOR EACH ROW
+DECLARE
+    v_overlap_count NUMBER;
+BEGIN
+    IF :NEW.end_date IS NOT NULL AND :NEW.end_date &lt; :NEW.start_date THEN
+        RAISE_APPLICATION_ERROR(-20001, 'Affiliation end date cannot be earlier than start date.');
+    END IF;
+
+    SELECT COUNT(*) INTO v_overlap_count FROM affiliation a
+    WHERE a.author_id = :NEW.author_id AND a.institution_id = :NEW.institution_id
+      AND a.affiliation_id &lt;&gt; NVL(:NEW.affiliation_id, -1)
+      AND :NEW.start_date &lt;= NVL(a.end_date, DATE '9999-12-31')
+      AND NVL(:NEW.end_date, DATE '9999-12-31') &gt;= a.start_date;
+
+    IF v_overlap_count &gt; 0 THEN
+        RAISE_APPLICATION_ERROR(-20002, 'Overlapping affiliation periods are not allowed.');
+    END IF;
+END;</code></pre>
+
+<p><strong>Trigger 2: trg_prevent_self_citation (Logic Validation)</strong></p>
+<p>A before-insert block that strictly enforces academics cannot inflate their metrics by having a publication cite itself.</p>
+<pre><code>CREATE OR REPLACE TRIGGER trg_prevent_self_citation
+    BEFORE INSERT OR UPDATE ON citation
+    FOR EACH ROW
+BEGIN
+    IF :NEW.citing_publication_id = :NEW.cited_publication_id THEN
+        RAISE_APPLICATION_ERROR(-20003, 'A publication cannot cite itself.');
+    END IF;
+END;</code></pre>
+
+<p><strong>Trigger 3: trg_sync_citation_count (Task Automation)</strong></p>
+<p>Automatically keeps the materialized <code>citation_count</code> column inside the <code>publication</code> table synchronized whenever a new record is added to or deleted from the <code>citation</code> relationship table.</p>
+<pre><code>CREATE OR REPLACE TRIGGER trg_sync_citation_count
+    AFTER INSERT OR DELETE ON citation
+    FOR EACH ROW
+BEGIN
+    IF INSERTING THEN
+        UPDATE publication SET citation_count = citation_count + 1 WHERE publication_id = :NEW.cited_publication_id;
+    ELSIF DELETING THEN
+        UPDATE publication SET citation_count = GREATEST(citation_count - 1, 0) WHERE publication_id = :OLD.cited_publication_id;
+    END IF;
+END;</code></pre>
+
+</body>
+</html>

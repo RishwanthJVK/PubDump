@@ -1,0 +1,24 @@
+
+SQL*Plus: Release 21.0.0.0.0 - Production on Wed Apr 8 10:34:03 2026
+Version 21.3.0.0.0
+
+Copyright (c) 1982, 2021, Oracle.  All rights reserved.
+
+Last Successful login time: Wed Apr 08 2026 10:33:38 +05:30
+
+Connected to:
+Oracle Database 21c Express Edition Release 21.0.0.0.0 - Production
+Version 21.3.0.0.0
+
+SQL>  Name					   Null?    Type
+ ----------------------------------------- -------- ----------------------------
+ USER_ID				   NOT NULL NUMBER
+ USERNAME				   NOT NULL VARCHAR2(50 CHAR)
+ EMAIL					   NOT NULL VARCHAR2(255 CHAR)
+ PASSWORD_HASH				   NOT NULL VARCHAR2(255 CHAR)
+ ROLE					   NOT NULL VARCHAR2(20 CHAR)
+ CREATED_AT				   NOT NULL TIMESTAMP(6)
+ AUTHOR_ID					    NUMBER
+
+SQL> Disconnected from Oracle Database 21c Express Edition Release 21.0.0.0.0 - Production
+Version 21.3.0.0.0

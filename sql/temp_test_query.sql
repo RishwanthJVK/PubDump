@@ -1,0 +1,2 @@
+SELECT p.publication_id, p.title, p.publication_year, p.publication_type, p.venue_name, p.doi, p.citation_count, LISTAGG(a.first_name || ' ' || a.last_name, ', ') WITHIN GROUP (ORDER BY au.author_order) AS authors FROM publication p LEFT JOIN authorship au ON au.publication_id = p.publication_id LEFT JOIN author a ON a.author_id = au.author_id GROUP BY p.publication_id, p.title, p.publication_year, p.publication_type, p.venue_name, p.doi, p.citation_count ORDER BY p.publication_year DESC, p.title;
+exit;

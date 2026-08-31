@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="900" viewBox="0 0 1400 900">
+  <rect width="1400" height="900" fill="#eef4ff"/>
+  <rect x="50" y="40" width="1300" height="820" rx="30" fill="#ffffff" stroke="#d9e7ff"/>
+  <text x="100" y="110" fill="#17386f" font-family="Segoe UI" font-size="38" font-weight="700">Add Publication</text>
+  <text x="100" y="146" fill="#5f6b7d" font-family="Segoe UI" font-size="18">Insert publication metadata, authors, keywords, and recursive citations</text>
+  <rect x="100" y="190" width="1180" height="68" rx="16" fill="#f8fbff" stroke="#d9e7ff"/>
+  <rect x="100" y="280" width="240" height="68" rx="16" fill="#f8fbff" stroke="#d9e7ff"/>
+  <rect x="360" y="280" width="240" height="68" rx="16" fill="#f8fbff" stroke="#d9e7ff"/>
+  <rect x="620" y="280" width="240" height="68" rx="16" fill="#f8fbff" stroke="#d9e7ff"/>
+  <rect x="880" y="280" width="400" height="68" rx="16" fill="#f8fbff" stroke="#d9e7ff"/>
+  <rect x="100" y="370" width="1180" height="110" rx="16" fill="#f8fbff" stroke="#d9e7ff"/>
+  <text x="100" y="540" fill="#17386f" font-family="Segoe UI" font-size="28" font-weight="700">Authors</text>
+  <rect x="100" y="570" width="1180" height="90" rx="20" fill="#eef4ff" stroke="#d9e7ff"/>
+  <text x="100" y="720" fill="#17386f" font-family="Segoe UI" font-size="28" font-weight="700">Keywords and Citations</text>
+  <rect x="100" y="750" width="560" height="70" rx="20" fill="#eef4ff" stroke="#d9e7ff"/>
+  <rect x="720" y="750" width="560" height="70" rx="20" fill="#eef4ff" stroke="#d9e7ff"/>
+</svg>
